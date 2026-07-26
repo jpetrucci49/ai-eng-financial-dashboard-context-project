@@ -31,37 +31,59 @@ const variantStyles: Record<KPICardProps['variant'], { badge: string; icon: stri
   },
 }
 
+function labelToId(label: string): string {
+  return `kpi-${label.toLowerCase().replace(/\s+/g, '-')}`
+}
+
 export function KPICard({ label, value, helperText, icon: Icon, variant, loading }: KPICardProps) {
   const styles = variantStyles[variant]
+  const labelId = labelToId(label)
+  const helperId = `${labelId}-helper`
 
   if (loading) {
     return (
-      <Card className="border-border/60">
+      <Card
+        className="border-border/60 min-h-[148px]"
+        aria-busy="true"
+        aria-label={`Loading ${label} metric`}
+      >
         <CardContent className="p-6 flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between" aria-hidden="true">
             <Skeleton className="h-4 w-28" />
             <Skeleton className="h-8 w-8 rounded-lg" />
           </div>
-          <Skeleton className="h-8 w-36" />
-          <Skeleton className="h-3 w-44" />
+          <Skeleton className="h-8 w-36" aria-hidden="true" />
+          <Skeleton className="h-3 w-44" aria-hidden="true" />
         </CardContent>
       </Card>
     )
   }
 
   return (
-    <Card className="border-border/60 hover:border-border transition-colors">
+    <Card
+      className="border-border/60 min-h-[148px] hover:border-border transition-colors"
+      role="group"
+      aria-labelledby={labelId}
+      aria-describedby={helperId}
+    >
       <CardContent className="p-6 flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-muted-foreground tracking-wide uppercase text-pretty">
+          <span
+            id={labelId}
+            className="text-sm font-medium text-muted-foreground tracking-wide uppercase text-pretty"
+          >
             {label}
           </span>
-          <span className={cn('p-1.5 rounded-lg', styles.badge)}>
-            <Icon size={16} className={styles.icon} />
+          <span className={cn('p-1.5 rounded-lg', styles.badge)} aria-hidden="true">
+            <Icon size={16} className={styles.icon} aria-hidden="true" focusable="false" />
           </span>
         </div>
-        <p className="text-3xl font-semibold tracking-tight text-foreground">{value}</p>
-        <p className="text-xs text-muted-foreground leading-relaxed">{helperText}</p>
+        <p className="text-3xl font-semibold tracking-tight text-foreground" aria-live="polite">
+          {value}
+        </p>
+        <p id={helperId} className="text-xs text-muted-foreground leading-relaxed">
+          {helperText}
+        </p>
       </CardContent>
     </Card>
   )

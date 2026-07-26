@@ -1,4 +1,4 @@
-import { LayoutDashboard } from 'lucide-react'
+import LayoutDashboard from 'lucide-react/dist/esm/icons/layout-dashboard'
 
 interface DashboardHeaderProps {
   period?: string
@@ -8,8 +8,11 @@ export function DashboardHeader({ period = '2024 — Full Year' }: DashboardHead
   return (
     <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <LayoutDashboard size={18} />
+        <span
+          className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary"
+          aria-hidden="true"
+        >
+          <LayoutDashboard size={18} aria-hidden="true" focusable="false" />
         </span>
         <div>
           <h1 className="text-xl font-semibold text-foreground tracking-tight">Financial Overview</h1>
@@ -17,7 +20,11 @@ export function DashboardHeader({ period = '2024 — Full Year' }: DashboardHead
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <span className="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+        <span
+          className="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+          role="status"
+          aria-label={`Reporting period: ${period}`}
+        >
           {period}
         </span>
       </div>
