@@ -192,4 +192,6 @@ Acceptable for local mock data only. See `.agents/rules/05-docker-and-dependenci
 | Agent guidance | `AGENTS.md` |
 | Rules | `.agents/rules/` (6 files + validation) |
 | Memory bank | `memory-bank/` (this directory) |
-| Skills | `.agents/skills/` — accessibility, vercel-react-best-practices, react-data-fetching |
+| Skills (installed) | `.agents/skills/` — accessibility, vercel-react-best-practices, react-data-fetching |
+| Skills (authored) | `.skills/financial-dashboard-data-boundary/` |
+| Skills exercise log | `memory-bank/progress.md` |

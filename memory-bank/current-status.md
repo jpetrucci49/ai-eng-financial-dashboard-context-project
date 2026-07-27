@@ -7,7 +7,9 @@
 
 ## Agent skills ecosystem
 
-Skills installed under `.agents/skills/` (see `docs/ecosystem-skills.md` for `npx skills find` results):
+Skills exercise details (steps 1–6, file-level changes, commit grouping): **[progress.md](./progress.md)**.
+
+Skills installed under `.agents/skills/`; project-authored skill under `.skills/` (see [docs/ecosystem-skills.md](../docs/ecosystem-skills.md) for `npx skills find` results):
 
 | Skill | Step | Purpose |
 |-------|------|---------|
@@ -164,3 +166,5 @@ Update `current-status.md` when:
 - Test counts or CI setup change
 - Docker/deployment configuration changes
 - A validated task from `rule-validation.md` is completed — move it from priorities to implemented
+
+Update [progress.md](./progress.md) when additional agent skills are installed, applied, or authored.
