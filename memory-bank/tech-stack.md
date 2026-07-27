@@ -1,6 +1,6 @@
 # Tech Stack
 
-**Last updated:** July 19, 2026  
+**Last updated:** July 26, 2026  
 **Evidence sources:** `frontend/package.json`, `backend/requirements.txt`, `docker-compose.yml`, Dockerfiles, config files
 
 ---
@@ -28,6 +28,7 @@
 | Vite | ^8.0.4 | `package.json`, `vite.config.ts` |
 | Tailwind CSS | ^4.2.2 | `@tailwindcss/vite` plugin |
 | Recharts | ^3.8.1 | Chart components in `components/dashboard/` |
+| TanStack Query | ^5 | Client data fetching (`@tanstack/react-query`) |
 | lucide-react | ^1.8.0 | Icons |
 
 ### UI utilities
@@ -191,4 +192,6 @@ Acceptable for local mock data only. See `.agents/rules/05-docker-and-dependenci
 | Agent guidance | `AGENTS.md` |
 | Rules | `.agents/rules/` (6 files + validation) |
 | Memory bank | `memory-bank/` (this directory) |
-| Skills | `.agents/skills/` — not present |
+| Skills (installed) | `.agents/skills/` — accessibility, vercel-react-best-practices, react-data-fetching |
+| Skills (authored) | `.skills/financial-dashboard-data-boundary/` |
+| Skills exercise log | `memory-bank/progress.md` |

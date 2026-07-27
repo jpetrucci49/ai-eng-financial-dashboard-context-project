@@ -9,6 +9,7 @@ All content is derived from verifiable repository evidence (source files, tests,
 | [product-overview.md](./product-overview.md) | What the product is, domain model, user-facing features |
 | [tech-stack.md](./tech-stack.md) | Frontend, backend, infra, dependencies, and tooling |
 | [current-status.md](./current-status.md) | Implemented features, known gaps, next priorities |
+| [progress.md](./progress.md) | Skills exercise log (steps 1–6): skills applied, changes made, custom skill |
 
 ## Related project docs
 
