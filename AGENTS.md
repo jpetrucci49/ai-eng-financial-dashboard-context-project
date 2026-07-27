@@ -5,8 +5,9 @@ Agents working on this project **must**:
 - Look for **work instructions and rules** in the directory:  
   `./.agents/rules`
 
-- Look for available **agent skills** in the directory:  
-  `./.agents/skills`
+- Look for available **agent skills** in the directories:  
+  `./.agents/skills` (installed ecosystem skills)  
+  `./.skills` (project-authored skills)
 
 - Look for the **project memory bank** in:  
   `./memory-bank`  

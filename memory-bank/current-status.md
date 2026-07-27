@@ -14,8 +14,11 @@ Skills installed under `.agents/skills/` (see `docs/ecosystem-skills.md` for `np
 | `accessibility` | 2 | WCAG 2.2 dashboard audit |
 | `vercel-react-best-practices` | 3 | Bundle size, lazy charts, metadata |
 | `react-data-fetching` | 4 | TanStack Query + parallel API fetches |
+| `financial-dashboard-data-boundary` | 5 (custom) | Client-side aggregation, wire/URL naming, formatters — see `.skills/` |
 
 **Why `react-data-fetching` was chosen:** The dashboard will soon consume 9 backend endpoints (SPECS Features 1–3). Replacing inline `fetch` in `App.tsx` with a shared API module and TanStack Query prevents request waterfalls, adds caching/retries, and matches `.agents/rules/03-frontend-dashboard.md` target file `lib/api/metrics.ts`.
+
+**Why `financial-dashboard-data-boundary` was authored:** No installed skill defines this repo's snake_case wire vs camelCase URL convention, the `financial-utils.ts`-only aggregation rule, or mandatory `formatCurrency`/`formatPercent` usage — all critical for SPECS Features 1–3 without duplicating business logic in components.
 
 ## Exercise phase completion
 

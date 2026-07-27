@@ -82,3 +82,12 @@
 | `accessibility` | WCAG 2.2 audit (step 2) |
 | `vercel-react-best-practices` | Bundle, lazy load, metadata (step 3) |
 | `react-data-fetching` | API client + TanStack Query (step 4) |
+
+---
+
+## Step 5 — Custom project skill
+
+**Skill:** `.skills/financial-dashboard-data-boundary/`  
+**Gap filled:** No ecosystem skill covers snake_case wire vs camelCase URL params, the `financial-utils.ts`-only aggregation rule, or mandatory formatter usage.  
+**Verification:** `.skills/financial-dashboard-data-boundary/VERIFICATION.md`
+
