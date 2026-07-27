@@ -1,9 +1,21 @@
 # Current Status
 
-**Last updated:** July 19, 2026  
-**Evidence sources:** Application source, tests, `docs/phase-2-engineering-practices.md`, `.agents/rules/rule-validation.md`
+**Last updated:** July 26, 2026  
+**Evidence sources:** Application source, tests, `docs/phase-2-engineering-practices.md`, `.agents/rules/rule-validation.md`, `docs/ecosystem-skills.md`
 
 ---
+
+## Agent skills ecosystem
+
+Skills installed under `.agents/skills/` (see `docs/ecosystem-skills.md` for `npx skills find` results):
+
+| Skill | Step | Purpose |
+|-------|------|---------|
+| `accessibility` | 2 | WCAG 2.2 dashboard audit |
+| `vercel-react-best-practices` | 3 | Bundle size, lazy charts, metadata |
+| `react-data-fetching` | 4 | TanStack Query + parallel API fetches |
+
+**Why `react-data-fetching` was chosen:** The dashboard will soon consume 9 backend endpoints (SPECS Features 1–3). Replacing inline `fetch` in `App.tsx` with a shared API module and TanStack Query prevents request waterfalls, adds caching/retries, and matches `.agents/rules/03-frontend-dashboard.md` target file `lib/api/metrics.ts`.
 
 ## Exercise phase completion
 
@@ -26,10 +38,13 @@
 | Income vs. outcome line chart | ✅ | `income-outcome-chart.tsx` |
 | Profit margin line chart | ✅ | `profit-percent-chart.tsx` |
 | Loading skeletons | ✅ | `Skeleton` in KPI/chart components |
-| Error state on fetch failure | ✅ | `App.tsx` L51–55 |
+| Error state on fetch failure | ✅ | `useDashboardData` + `App.tsx` alert |
+| API client module | ✅ | `lib/api/metrics.ts`, `lib/api/client.ts` |
+| TanStack Query data layer | ✅ | `QueryClientProvider` in `main.tsx` |
+| Dynamic period label | ✅ | `formatReportingPeriod()` from facets API |
+| Accessibility (WCAG 2.2) | ✅ | See `docs/accessibility-audit.md` |
 | Date/category/B2B filters in UI | ❌ | No filter components |
 | Alerts panel | ❌ | Backend endpoint exists; no UI |
-| Dynamic period label | ❌ | Hardcoded `"2024 - Full Year"` (`App.tsx` L49) |
 
 ### API (backend)
 
@@ -51,7 +66,7 @@
 | Endpoint | Used by UI |
 |----------|:----------:|
 | `GET /api/metrics` | ✅ |
-| All other `/api/metrics/*` | ❌ |
+| `GET /api/metrics/facets` | ✅ |
 
 ### Tests
 
@@ -77,10 +92,10 @@
 
 ### Functional
 
-1. **Frontend uses 1 of 9 data endpoints** — richest work is wiring existing API to UI (`.agents/rules/01-api-and-module-boundaries.md`).
-2. **No API client module** — `fetch` inline in `App.tsx`; should become `frontend/src/lib/api/metrics.ts`.
-3. **Hardcoded period label** — contradicts rolling mock data dates.
-4. **Spanish error message** — rest of UI is English (`App.tsx` L37).
+1. **Frontend uses 2 of 9 data endpoints** — metrics + facets; remaining endpoints for SPECS Features 1–3.
+2. ~~**No API client module**~~ — ✅ `frontend/src/lib/api/metrics.ts`.
+3. ~~**Hardcoded period label**~~ — ✅ derived from facets `min_date` / `max_date`.
+4. ~~**Spanish error message**~~ — ✅ English copy in `useDashboardData`.
 5. **Unused dead code** — `frontend/src/lib/mock-data.ts` has no imports.
 6. **No user filters** — date range, category, business type selectors missing despite backend support.
 
@@ -95,7 +110,7 @@
 
 ### Documentation / agent
 
-1. **No `.agents/skills/`** — referenced in `AGENTS.md` and README but not created.
+1. ~~**No `.agents/skills/`**~~ — ✅ accessibility, vercel-react-best-practices, react-data-fetching installed.
 2. **Debug port 5678** — not documented in README run instructions.
 
 ---
@@ -106,15 +121,13 @@ Ordered by impact and alignment with `.agents/rules/rule-validation.md` validate
 
 | Priority | Task | Rules | Effort |
 |----------|------|-------|--------|
-| 1 | Create `lib/api/metrics.ts`; extract fetch from `App.tsx` | 01, 03 | Small |
-| 2 | Fix English error copy + dynamic period from facets | 00, 03 | Small |
-| 3 | Add date range filter UI (Task A) | 01, 03, 04 | Medium |
-| 4 | Add alerts panel (Task C) | 01, 03 | Medium |
-| 5 | Add Compose backend healthcheck (Task E) | 05 | Small |
-| 6 | Delete unused `mock-data.ts` (Task F) | 00, 01 | Trivial |
-| 7 | Cache mock data in backend (Task D) | 01, 02 | Small |
-| 8 | Pin Python dependencies | 02, 05 | Small |
-| 9 | Extract backend services from `routes.py` | 01, 02 | Medium |
+| 1 | Add date range filter UI (Task A) | 01, 03, 04 | Medium |
+| 2 | Add alerts panel (Task C) | 01, 03 | Medium |
+| 3 | Add Compose backend healthcheck (Task E) | 05 | Small |
+| 4 | Delete unused `mock-data.ts` (Task F) | 00, 01 | Trivial |
+| 5 | Cache mock data in backend (Task D) | 01, 02 | Small |
+| 6 | Pin Python dependencies | 02, 05 | Small |
+| 7 | Extract backend services from `routes.py` | 01, 02 | Medium |
 
 ---
 
